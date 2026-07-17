@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Skin Lab</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { font-family: "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif; }
+    body { margin: 0; min-height: 100vh; color: #222; background: #ececec; }
+    button { font: inherit; }
+    .lab-controls {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      min-height: 58px; padding: 10px 16px;
+      color: #f7fbff; background: #17212b; border-bottom: 1px solid #34475a;
+    }
+    .lab-controls button {
+      padding: 8px 12px; color: inherit; background: #26384a;
+      border: 1px solid #466078; border-radius: 9px; cursor: pointer;
+    }
+    .lab-controls button:hover { background: #324b62; }
+    #lab-status { margin-left: auto; font-size: 13px; opacity: .82; }
+    #mock-app {
+      position: relative; z-index: 1; display: grid;
+      grid-template-columns: 220px minmax(0, 1fr); min-height: calc(100vh - 58px);
+    }
+    #mock-sidebar { padding: 20px 14px; background: #f4f4f4; border-right: 1px solid #d2d2d2; }
+    #mock-sidebar h1 { margin: 0 0 18px; font-size: 20px; }
+    #mock-sidebar nav { display: grid; gap: 7px; }
+    #mock-sidebar button { padding: 9px 10px; text-align: left; background: transparent; border: 0; border-radius: 8px; cursor: pointer; }
+    #mock-sidebar button:hover { background: #e3e3e3; }
+    #mock-main { position: relative; min-width: 0; padding: 28px; background: white; overflow: hidden; }
+    #route-content { max-width: 920px; margin: 0 auto 110px; }
+    .hero, .panel { padding: 24px; background: #f5f5f5; border: 1px solid #ddd; border-radius: 18px; }
+    .hero h2 { margin-top: 0; font-size: clamp(26px, 5vw, 46px); }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+    .card { min-height: 112px; padding: 16px; background: #fafafa; border: 1px solid #ddd; border-radius: 14px; }
+    .native-action { padding: 9px 13px; border: 1px solid #888; border-radius: 9px; cursor: pointer; }
+    .diff { margin-top: 16px; overflow: hidden; border: 1px solid #c8c8c8; border-radius: 10px; font: 14px/1.55 ui-monospace, monospace; }
+    .diff div { padding: 5px 10px; }
+    .diff .addition { color: #176c45; background: #dff5e9; }
+    .diff .deletion { color: #9c263d; background: #f9e0e5; }
+    #composer {
+      position: absolute; z-index: 5; left: 50%; bottom: 24px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px; width: min(760px, calc(100% - 48px));
+      padding: 12px; background: #f7f7f7; border: 1px solid #ccc; border-radius: 16px;
+    }
+    #composer input { min-width: 0; flex: 1; padding: 10px; border: 0; outline: 0; background: transparent; }
+    #composer button { width: 38px; height: 38px; border: 0; border-radius: 10px; cursor: pointer; }
+    #portal-menu {
+      position: fixed; z-index: 120; top: 68px; right: 18px; width: 220px;
+      padding: 8px; background: white; border: 1px solid #ccc; border-radius: 12px; box-shadow: 0 16px 40px #0003;
+    }
+    #portal-menu button { width: 100%; padding: 9px; text-align: left; background: transparent; border: 0; border-radius: 8px; }
+    #portal-menu button:hover { background: #eee; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      #mock-app { grid-template-columns: 74px minmax(0, 1fr); }
+      #mock-sidebar h1 { font-size: 0; }
+      #mock-sidebar h1::after { content: "Lab"; font-size: 17px; }
+      #mock-sidebar button { font-size: 0; }
+      #mock-sidebar button::first-letter { font-size: 18px; }
+      #mock-main { padding: 18px; }
+      .cards { grid-template-columns: 1fr; }
+      #lab-status { width: 100%; margin-left: 0; }
+    }
+  </style>
+  <link id="skin-sheet" rel="stylesheet" href="skin.css" disabled>
+</head>
+<body>
+  <header class="lab-controls">
+    <strong>Mini Skin Lab</strong>
+    <button id="apply-skin" type="button">应用皮肤</button>
+    <button id="restore-skin" type="button">恢复</button>
+    <button id="switch-route" type="button">切换模拟路由</button>
+    <button id="toggle-menu" type="button">模拟菜单</button>
+    <button id="toggle-unsafe" type="button">故意让装饰挡点击</button>
+    <span id="lab-status" role="status">未应用皮肤</span>
+  </header>
+
+  <div id="mock-app">
+    <aside id="mock-sidebar">
+      <h1>Skin Lab</h1>
+      <nav aria-label="模拟侧栏">
+        <button type="button">＋ 新任务</button>
+        <button type="button">⌂ 首页</button>
+        <button type="button">◇ 项目</button>
+        <button type="button">⚙ 设置</button>
+      </nav>
+    </aside>
+
+    <main id="mock-main">
+      <section id="route-content" data-route="home"></section>
+      <form id="composer">
+        <button type="button" aria-label="添加">＋</button>
+        <input aria-label="输入内容" placeholder="这是原生模拟输入框，皮肤不应挡住它">
+        <button type="button" aria-label="麦克风">🎙</button>
+        <button type="submit" aria-label="发送">↑</button>
+      </form>
+    </main>
+  </div>
+
+  <div id="portal-menu" role="menu" hidden>
+    <button role="menuitem" type="button">新建项目</button>
+    <button role="menuitem" type="button">切换主题</button>
+    <button role="menuitem" type="button">恢复外观</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+:root.learning-skin {
+  --lab-accent: #18b7b0;
+  --lab-secondary: #7567cf;
+  --lab-text: #123044;
+  --lab-muted: #557183;
+  --lab-line: rgb(40 143 166 / 24%);
+  --lab-glass: rgb(237 249 255 / 78%);
+  color-scheme: light;
+}
+
+.learning-skin body {
+  color: var(--lab-text);
+  background:
+    radial-gradient(circle at 72% 18%, rgb(117 103 207 / 26%), transparent 30%),
+    radial-gradient(circle at 38% 72%, rgb(24 183 176 / 24%), transparent 34%),
+    linear-gradient(135deg, #d8f3ff, #edf9ff 48%, #e6e8ff);
+}
+
+.learning-skin #mock-sidebar {
+  color: var(--lab-text);
+  background: linear-gradient(180deg, rgb(235 249 255 / 82%), rgb(218 239 250 / 76%));
+  border-color: var(--lab-line);
+  backdrop-filter: blur(16px);
+}
+
+.learning-skin #mock-sidebar button { color: var(--lab-text); }
+.learning-skin #mock-sidebar button:hover { background: rgb(24 183 176 / 12%); }
+
+.learning-skin #mock-main {
+  color: var(--lab-text);
+  background:
+    linear-gradient(100deg, rgb(219 241 253 / 74%), rgb(242 251 255 / 48%) 54%, rgb(231 235 255 / 52%));
+}
+
+.learning-skin #mock-main.is-task {
+  background: linear-gradient(100deg, rgb(226 243 253 / 92%), rgb(237 247 253 / 79%));
+}
+
+.learning-skin .hero,
+.learning-skin .panel,
+.learning-skin .card {
+  color: var(--lab-text);
+  background: var(--lab-glass);
+  border-color: var(--lab-line);
+  box-shadow: 0 14px 38px rgb(41 126 155 / 13%);
+  backdrop-filter: blur(12px) saturate(1.08);
+}
+
+.learning-skin .card:hover {
+  transform: translateY(-2px);
+  background: rgb(244 252 255 / 90%);
+}
+
+.learning-skin .native-action {
+  color: white;
+  background: linear-gradient(145deg, #27c9bd, #119da4);
+  border-color: transparent;
+}
+
+.learning-skin #composer {
+  color: var(--lab-text);
+  background: rgb(239 250 255 / 92%);
+  border-color: var(--lab-line);
+  box-shadow: 0 12px 34px rgb(35 119 151 / 16%);
+  backdrop-filter: blur(15px);
+}
+
+.learning-skin #composer:focus-within {
+  border-color: rgb(24 183 176 / 68%);
+  box-shadow: 0 0 0 3px rgb(24 183 176 / 13%), 0 12px 34px rgb(35 119 151 / 16%);
+}
+
+.learning-skin #portal-menu {
+  color: var(--lab-text);
+  background: rgb(239 249 255 / 98%);
+  border-color: var(--lab-line);
+}
+
+.learning-skin #portal-menu button { color: var(--lab-text); }
+.learning-skin #portal-menu button:hover { background: linear-gradient(90deg, rgb(24 183 176 / 13%), rgb(117 103 207 / 10%)); }
+
+/* Theme decoration is visually above the mock app but normally cannot receive clicks. */
+#lab-decoration {
+  position: fixed;
+  z-index: 50;
+  inset: 58px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#lab-decoration::before,
+#lab-decoration::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(24px);
+  opacity: .34;
+}
+
+#lab-decoration::before { top: -160px; right: -80px; background: var(--lab-secondary); }
+#lab-decoration::after { bottom: -180px; left: 24%; background: var(--lab-accent); }
+
+/* This intentionally broken mode demonstrates how an invisible overlay steals clicks. */
+.learning-skin.unsafe-overlay #lab-decoration {
+  pointer-events: auto;
+  background: rgb(255 80 110 / 4%);
+  outline: 3px dashed rgb(210 52 84 / 72%);
+  outline-offset: -8px;
+}
+
+/* Semantic colors stay green/red instead of being replaced by the teal theme accent. */
+.learning-skin .diff .addition { color: #126b46; background: rgb(41 174 113 / 14%); }
+.learning-skin .diff .deletion { color: #a32e48; background: rgb(218 67 101 / 13%); }
+
+@media (prefers-reduced-motion: reduce) {
+  .learning-skin *, .learning-skin *::before, .learning-skin *::after {
+    transition-duration: .01ms !important;
+  }
+}
